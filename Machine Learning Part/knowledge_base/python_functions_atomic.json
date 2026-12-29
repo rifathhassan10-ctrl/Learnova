@@ -1,0 +1,68 @@
+[
+    {
+        "id": "F1a",
+        "text": "The def statement defines a function.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+        "parent_id": "F1"
+    },
+    {
+        "id": "F1b",
+        "text": "Calling a function executes its body.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+        "parent_id": "F1"
+    },
+    {
+        "id": "F1c",
+        "text": "Parameters are names in a function definition.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+        "parent_id": "F1"
+    },
+    {
+        "id": "F1d",
+        "text": "Arguments are values supplied in a call.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+        "parent_id": "F1"
+    },
+    {
+        "id": "F2a",
+        "text": "Python function arguments may be objects of any type, including integers, strings, lists and dictionaries.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+        "parent_id": "F2"
+    },
+    {
+        "id": "F2b",
+        "text": "Type annotations do not by themselves enforce argument types at runtime.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+        "parent_id": "F2"
+    },
+    {
+        "id": "F3a",
+        "text": "A function with no required parameters can be called without arguments.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values",
+        "parent_id": "F3"
+    },
+    {
+        "id": "F3b",
+        "text": "Default parameter values are used when corresponding arguments are omitted.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values",
+        "parent_id": "F3"
+    },
+    {
+        "id": "F3c",
+        "text": "Omitting a required argument raises TypeError.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values",
+        "parent_id": "F3"
+    },
+    {
+        "id": "F4a",
+        "text": "A return statement exits a function and returns its expression value.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+        "parent_id": "F4"
+    },
+    {
+        "id": "F4b",
+        "text": "A bare return or reaching the end of a function returns None.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+        "parent_id": "F4"
+    }
+]

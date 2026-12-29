@@ -1,0 +1,1729 @@
+{
+  "benchmark_id": "learnova_trust_v1",
+  "benchmark_sha256": "7204936076e5762409a38ecf55c17f1390626be51963204e9825415d24403ae4",
+  "original_kb_sha256": "59a0f123765e8552e7f9af0636304477861e820f6fff735656b44e01147305d6",
+  "atomic_kb_sha256": "896a55c7e4220ae70aff516fca92815bad675e24144db568ec2f60807d722558",
+  "configuration": {
+    "nli_threshold": 0.85,
+    "absolute_threshold": 0.39,
+    "relative_threshold": 0.65,
+    "lexical_weight": 0.5,
+    "top_k": 3,
+    "claims_only": true
+  },
+  "label_policy": {
+    "claims": "supported or contradicted by supplied KB, otherwise uncertain; not global truth labels",
+    "questions": "supported = factually valid, uniquely keyed, explanation correct and core facts in KB; rejected = objectively invalid; uncertain = otherwise valid but KB coverage insufficient",
+    "provenance": "Assistant-authored held-out project test; no independent human annotation; familiar templates and fact families included."
+  },
+  "results": {
+    "v1_original": {
+      "claims": {
+        "rows": [
+          {
+            "id": "C01",
+            "claim": "A definition introduced by def creates a function.",
+            "expected": "supported",
+            "reference_ids": [
+              "F1"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [
+              "F1"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C02",
+            "claim": "The names declared as inputs in a function definition are its parameters.",
+            "expected": "supported",
+            "reference_ids": [
+              "F1"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C03",
+            "claim": "The actual values provided by the caller are arguments.",
+            "expected": "supported",
+            "reference_ids": [
+              "F1"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C04",
+            "claim": "A dictionary object may be supplied as a value to a Python function.",
+            "expected": "supported",
+            "reference_ids": [
+              "F2"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [
+              "F2"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C05",
+            "claim": "An integer is an acceptable kind of object to pass to a function.",
+            "expected": "supported",
+            "reference_ids": [
+              "F2"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C06",
+            "claim": "Annotations alone do not impose runtime type enforcement on function arguments.",
+            "expected": "supported",
+            "reference_ids": [
+              "F2"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [
+              "F2"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C07",
+            "claim": "Zero arguments are sufficient when a function has no mandatory parameters.",
+            "expected": "supported",
+            "reference_ids": [
+              "F3"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C08",
+            "claim": "If an argument with a corresponding default is not supplied, that default is used.",
+            "expected": "supported",
+            "reference_ids": [
+              "F3"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C09",
+            "claim": "A call that leaves a required argument unsupplied raises TypeError.",
+            "expected": "supported",
+            "reference_ids": [
+              "F3"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [
+              "F3"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C10",
+            "claim": "For an ordinary function, executing return with no expression produces None.",
+            "expected": "supported",
+            "reference_ids": [
+              "F4"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C11",
+            "claim": "The def statement in Python is never used to define functions.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F1"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1",
+              "F2",
+              "F4"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C12",
+            "claim": "Parameters are not names declared in a function definition.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F1"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1",
+              "F2",
+              "F4"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C13",
+            "claim": "The values supplied by a caller are never called arguments.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F1"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1",
+              "F2"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C14",
+            "claim": "String objects are forbidden as Python function arguments.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F2"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F2",
+              "F4"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C15",
+            "claim": "A Python function cannot accept a list object as an argument.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F2"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F2"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C16",
+            "claim": "Simply writing a type annotation guarantees enforcement of that argument type at runtime.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F2"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C17",
+            "claim": "Even a function with no required parameters cannot be called with zero arguments.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F3"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C18",
+            "claim": "Omitting an argument with a default value never causes that default to be used.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F3"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F3"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C19",
+            "claim": "Omitting a required argument is guaranteed not to raise TypeError.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F3"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F3"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C20",
+            "claim": "A bare return in an ordinary Python function returns the integer zero rather than None.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F4"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C21",
+            "claim": "Python supports anonymous functions written with lambda.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C22",
+            "claim": "A lambda expression must declare exactly two parameters.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C23",
+            "claim": "Keyword-only parameters can appear after a bare asterisk in a definition.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C24",
+            "claim": "Every default expression is evaluated exactly ten times before the first call.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F4"
+            ],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C25",
+            "claim": "The name of a function is available through its __name__ attribute.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C26",
+            "claim": "The functools.lru_cache decorator only works with functions named cache.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F2"
+            ],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C27",
+            "claim": "Python permits positional-only parameters before a slash in a function signature.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C28",
+            "claim": "A generator function must be exhausted before it can yield its first value.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C29",
+            "claim": "Python has an inspect.signature utility for examining function parameters.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          },
+          {
+            "id": "C30",
+            "claim": "Every Python function has a nonempty docstring.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 4
+          }
+        ],
+        "summary": {
+          "total": 30,
+          "matches": 19,
+          "exact_match_pct": 63.3333,
+          "always_uncertain_baseline_pct": 33.3333,
+          "confusion_matrix_expected_by_actual": {
+            "supported": {
+              "supported": 4,
+              "contradicted": 0,
+              "uncertain": 6,
+              "conflicting": 0,
+              "error": 0
+            },
+            "contradicted": {
+              "supported": 0,
+              "contradicted": 7,
+              "uncertain": 3,
+              "conflicting": 0,
+              "error": 0
+            },
+            "uncertain": {
+              "supported": 0,
+              "contradicted": 2,
+              "uncertain": 8,
+              "conflicting": 0,
+              "error": 0
+            }
+          },
+          "per_class_recall_pct": {
+            "supported": 40.0,
+            "contradicted": 70.0,
+            "uncertain": 80.0
+          },
+          "execution_errors": 0,
+          "decisive_count": 13,
+          "decisive_accuracy_pct": 84.6154,
+          "support_precision_pct": 100.0,
+          "true_or_valid_withheld": 6,
+          "true_or_valid_falsely_rejected_or_contradicted": 0,
+          "false_or_invalid_supported": 0,
+          "insufficient_evidence_given_decisive_verdict": 2,
+          "nli_comparisons": 120,
+          "reference_evidence_hit_pct": 100.0
+        }
+      },
+      "claim_elapsed_seconds": 4.697
+    },
+    "v2_absolute": {
+      "claims": {
+        "rows": [
+          {
+            "id": "C01",
+            "claim": "A definition introduced by def creates a function.",
+            "expected": "supported",
+            "reference_ids": [
+              "F1a"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1a",
+              "F1c"
+            ],
+            "supporting_ids": [
+              "F1a"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 2
+          },
+          {
+            "id": "C02",
+            "claim": "The names declared as inputs in a function definition are its parameters.",
+            "expected": "supported",
+            "reference_ids": [
+              "F1c"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1c",
+              "F1d",
+              "F1a"
+            ],
+            "supporting_ids": [
+              "F1c"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 3
+          },
+          {
+            "id": "C03",
+            "claim": "The actual values provided by the caller are arguments.",
+            "expected": "supported",
+            "reference_ids": [
+              "F1d"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1d",
+              "F3b"
+            ],
+            "supporting_ids": [
+              "F1d"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 2
+          },
+          {
+            "id": "C04",
+            "claim": "A dictionary object may be supplied as a value to a Python function.",
+            "expected": "supported",
+            "reference_ids": [
+              "F2a"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F2a"
+            ],
+            "supporting_ids": [
+              "F2a"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C05",
+            "claim": "An integer is an acceptable kind of object to pass to a function.",
+            "expected": "supported",
+            "reference_ids": [
+              "F2a"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": false,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C06",
+            "claim": "Annotations alone do not impose runtime type enforcement on function arguments.",
+            "expected": "supported",
+            "reference_ids": [
+              "F2b"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F2b"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C07",
+            "claim": "Zero arguments are sufficient when a function has no mandatory parameters.",
+            "expected": "supported",
+            "reference_ids": [
+              "F3a"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F3a",
+              "F3b",
+              "F1c"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1c"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 3
+          },
+          {
+            "id": "C08",
+            "claim": "If an argument with a corresponding default is not supplied, that default is used.",
+            "expected": "supported",
+            "reference_ids": [
+              "F3b"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F3b"
+            ],
+            "supporting_ids": [
+              "F3b"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C09",
+            "claim": "A call that leaves a required argument unsupplied raises TypeError.",
+            "expected": "supported",
+            "reference_ids": [
+              "F3c"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F3c"
+            ],
+            "supporting_ids": [
+              "F3c"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C10",
+            "claim": "For an ordinary function, executing return with no expression produces None.",
+            "expected": "supported",
+            "reference_ids": [
+              "F4b"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F4b",
+              "F4a",
+              "F3a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F4a"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 3
+          },
+          {
+            "id": "C11",
+            "claim": "The def statement in Python is never used to define functions.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F1a"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1a"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C12",
+            "claim": "Parameters are not names declared in a function definition.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F1c"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1c",
+              "F1d"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1c",
+              "F1d"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 2
+          },
+          {
+            "id": "C13",
+            "claim": "The values supplied by a caller are never called arguments.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F1d"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1d"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1d"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C14",
+            "claim": "String objects are forbidden as Python function arguments.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F2a"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F2a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F2a"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C15",
+            "claim": "A Python function cannot accept a list object as an argument.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F2a"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F2a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F2a"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C16",
+            "claim": "Simply writing a type annotation guarantees enforcement of that argument type at runtime.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F2b"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F2b"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F2b"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C17",
+            "claim": "Even a function with no required parameters cannot be called with zero arguments.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F3a"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F3a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C18",
+            "claim": "Omitting an argument with a default value never causes that default to be used.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F3b"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F3b"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F3b"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C19",
+            "claim": "Omitting a required argument is guaranteed not to raise TypeError.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F3c"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F3c"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F3c"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C20",
+            "claim": "A bare return in an ordinary Python function returns the integer zero rather than None.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F4b"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F4b"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C21",
+            "claim": "Python supports anonymous functions written with lambda.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C22",
+            "claim": "A lambda expression must declare exactly two parameters.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C23",
+            "claim": "Keyword-only parameters can appear after a bare asterisk in a definition.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1c"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C24",
+            "claim": "Every default expression is evaluated exactly ten times before the first call.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C25",
+            "claim": "The name of a function is available through its __name__ attribute.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C26",
+            "claim": "The functools.lru_cache decorator only works with functions named cache.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C27",
+            "claim": "Python permits positional-only parameters before a slash in a function signature.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1c"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C28",
+            "claim": "A generator function must be exhausted before it can yield its first value.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C29",
+            "claim": "Python has an inspect.signature utility for examining function parameters.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C30",
+            "claim": "Every Python function has a nonempty docstring.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F2a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 1
+          }
+        ],
+        "summary": {
+          "total": 30,
+          "matches": 24,
+          "exact_match_pct": 80.0,
+          "always_uncertain_baseline_pct": 33.3333,
+          "confusion_matrix_expected_by_actual": {
+            "supported": {
+              "supported": 6,
+              "contradicted": 2,
+              "uncertain": 2,
+              "conflicting": 0,
+              "error": 0
+            },
+            "contradicted": {
+              "supported": 0,
+              "contradicted": 8,
+              "uncertain": 2,
+              "conflicting": 0,
+              "error": 0
+            },
+            "uncertain": {
+              "supported": 0,
+              "contradicted": 0,
+              "uncertain": 10,
+              "conflicting": 0,
+              "error": 0
+            }
+          },
+          "per_class_recall_pct": {
+            "supported": 60.0,
+            "contradicted": 80.0,
+            "uncertain": 100.0
+          },
+          "execution_errors": 0,
+          "decisive_count": 16,
+          "decisive_accuracy_pct": 87.5,
+          "support_precision_pct": 100.0,
+          "true_or_valid_withheld": 4,
+          "true_or_valid_falsely_rejected_or_contradicted": 2,
+          "false_or_invalid_supported": 0,
+          "insufficient_evidence_given_decisive_verdict": 0,
+          "nli_comparisons": 32,
+          "reference_evidence_hit_pct": 95.0
+        }
+      },
+      "claim_elapsed_seconds": 1.475
+    },
+    "v2_relative": {
+      "claims": {
+        "rows": [
+          {
+            "id": "C01",
+            "claim": "A definition introduced by def creates a function.",
+            "expected": "supported",
+            "reference_ids": [
+              "F1a"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1a",
+              "F1c"
+            ],
+            "supporting_ids": [
+              "F1a"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 2
+          },
+          {
+            "id": "C02",
+            "claim": "The names declared as inputs in a function definition are its parameters.",
+            "expected": "supported",
+            "reference_ids": [
+              "F1c"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1c"
+            ],
+            "supporting_ids": [
+              "F1c"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C03",
+            "claim": "The actual values provided by the caller are arguments.",
+            "expected": "supported",
+            "reference_ids": [
+              "F1d"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F1d",
+              "F3b"
+            ],
+            "supporting_ids": [
+              "F1d"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 2
+          },
+          {
+            "id": "C04",
+            "claim": "A dictionary object may be supplied as a value to a Python function.",
+            "expected": "supported",
+            "reference_ids": [
+              "F2a"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F2a"
+            ],
+            "supporting_ids": [
+              "F2a"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C05",
+            "claim": "An integer is an acceptable kind of object to pass to a function.",
+            "expected": "supported",
+            "reference_ids": [
+              "F2a"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": false,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C06",
+            "claim": "Annotations alone do not impose runtime type enforcement on function arguments.",
+            "expected": "supported",
+            "reference_ids": [
+              "F2b"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F2b"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C07",
+            "claim": "Zero arguments are sufficient when a function has no mandatory parameters.",
+            "expected": "supported",
+            "reference_ids": [
+              "F3a"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F3a",
+              "F3b",
+              "F1c"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1c"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 3
+          },
+          {
+            "id": "C08",
+            "claim": "If an argument with a corresponding default is not supplied, that default is used.",
+            "expected": "supported",
+            "reference_ids": [
+              "F3b"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F3b"
+            ],
+            "supporting_ids": [
+              "F3b"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C09",
+            "claim": "A call that leaves a required argument unsupplied raises TypeError.",
+            "expected": "supported",
+            "reference_ids": [
+              "F3c"
+            ],
+            "actual": "supported",
+            "compared_ids": [
+              "F3c"
+            ],
+            "supporting_ids": [
+              "F3c"
+            ],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C10",
+            "claim": "For an ordinary function, executing return with no expression produces None.",
+            "expected": "supported",
+            "reference_ids": [
+              "F4b"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F4b",
+              "F4a",
+              "F3a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F4a"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 3
+          },
+          {
+            "id": "C11",
+            "claim": "The def statement in Python is never used to define functions.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F1a"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1a"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C12",
+            "claim": "Parameters are not names declared in a function definition.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F1c"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1c"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1c"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C13",
+            "claim": "The values supplied by a caller are never called arguments.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F1d"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F1d"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F1d"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C14",
+            "claim": "String objects are forbidden as Python function arguments.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F2a"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F2a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F2a"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C15",
+            "claim": "A Python function cannot accept a list object as an argument.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F2a"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F2a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F2a"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C16",
+            "claim": "Simply writing a type annotation guarantees enforcement of that argument type at runtime.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F2b"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F2b"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F2b"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C17",
+            "claim": "Even a function with no required parameters cannot be called with zero arguments.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F3a"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F3a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C18",
+            "claim": "Omitting an argument with a default value never causes that default to be used.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F3b"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F3b"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F3b"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C19",
+            "claim": "Omitting a required argument is guaranteed not to raise TypeError.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F3c"
+            ],
+            "actual": "contradicted",
+            "compared_ids": [
+              "F3c"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [
+              "F3c"
+            ],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C20",
+            "claim": "A bare return in an ordinary Python function returns the integer zero rather than None.",
+            "expected": "contradicted",
+            "reference_ids": [
+              "F4b"
+            ],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F4b"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": true,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C21",
+            "claim": "Python supports anonymous functions written with lambda.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C22",
+            "claim": "A lambda expression must declare exactly two parameters.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C23",
+            "claim": "Keyword-only parameters can appear after a bare asterisk in a definition.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1c"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C24",
+            "claim": "Every default expression is evaluated exactly ten times before the first call.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C25",
+            "claim": "The name of a function is available through its __name__ attribute.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C26",
+            "claim": "The functools.lru_cache decorator only works with functions named cache.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C27",
+            "claim": "Python permits positional-only parameters before a slash in a function signature.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F1c"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 1
+          },
+          {
+            "id": "C28",
+            "claim": "A generator function must be exhausted before it can yield its first value.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C29",
+            "claim": "Python has an inspect.signature utility for examining function parameters.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 0
+          },
+          {
+            "id": "C30",
+            "claim": "Every Python function has a nonempty docstring.",
+            "expected": "uncertain",
+            "reference_ids": [],
+            "actual": "uncertain",
+            "compared_ids": [
+              "F2a"
+            ],
+            "supporting_ids": [],
+            "contradicting_ids": [],
+            "reference_hit": null,
+            "nli_comparisons": 1
+          }
+        ],
+        "summary": {
+          "total": 30,
+          "matches": 24,
+          "exact_match_pct": 80.0,
+          "always_uncertain_baseline_pct": 33.3333,
+          "confusion_matrix_expected_by_actual": {
+            "supported": {
+              "supported": 6,
+              "contradicted": 2,
+              "uncertain": 2,
+              "conflicting": 0,
+              "error": 0
+            },
+            "contradicted": {
+              "supported": 0,
+              "contradicted": 8,
+              "uncertain": 2,
+              "conflicting": 0,
+              "error": 0
+            },
+            "uncertain": {
+              "supported": 0,
+              "contradicted": 0,
+              "uncertain": 10,
+              "conflicting": 0,
+              "error": 0
+            }
+          },
+          "per_class_recall_pct": {
+            "supported": 60.0,
+            "contradicted": 80.0,
+            "uncertain": 100.0
+          },
+          "execution_errors": 0,
+          "decisive_count": 16,
+          "decisive_accuracy_pct": 87.5,
+          "support_precision_pct": 100.0,
+          "true_or_valid_withheld": 4,
+          "true_or_valid_falsely_rejected_or_contradicted": 2,
+          "false_or_invalid_supported": 0,
+          "insufficient_evidence_given_decisive_verdict": 0,
+          "nli_comparisons": 29,
+          "reference_evidence_hit_pct": 95.0
+        }
+      },
+      "claim_elapsed_seconds": 1.476
+    }
+  },
+  "delivery_allowed": false
+}

@@ -1,0 +1,22 @@
+[
+    {
+        "id": "F1",
+        "text": "The def statement defines a function. Calling a function executes its body. Parameters are names in a function definition; arguments are values supplied in a call.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    },
+    {
+        "id": "F2",
+        "text": "Python function arguments may be objects of any type, including integers, strings, lists and dictionaries. Type annotations do not by themselves enforce argument types at runtime.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    },
+    {
+        "id": "F3",
+        "text": "A function with no required parameters can be called without arguments. Default parameter values are used when corresponding arguments are omitted. Omitting a required argument raises TypeError.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values"
+    },
+    {
+        "id": "F4",
+        "text": "A return statement exits a function and returns its expression value. A bare return or reaching the end of a function returns None.",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    }
+]

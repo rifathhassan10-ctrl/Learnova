@@ -1,0 +1,487 @@
+{
+    "benchmark_id": "learnova_trust_v1",
+    "label_policy": {
+        "claims": "supported or contradicted by supplied KB, otherwise uncertain; not global truth labels",
+        "questions": "supported = factually valid, uniquely keyed, explanation correct and core facts in KB; rejected = objectively invalid; uncertain = otherwise valid but KB coverage insufficient",
+        "provenance": "Assistant-authored held-out project test; no independent human annotation; familiar templates and fact families included."
+    },
+    "claims": [
+        {
+            "id": "C01",
+            "claim": "A definition introduced by def creates a function.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F1a"
+            ],
+            "rationale": "F1a establishes the role of def."
+        },
+        {
+            "id": "C02",
+            "claim": "The names declared as inputs in a function definition are its parameters.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F1c"
+            ],
+            "rationale": "F1c defines parameters."
+        },
+        {
+            "id": "C03",
+            "claim": "The actual values provided by the caller are arguments.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F1d"
+            ],
+            "rationale": "F1d defines arguments."
+        },
+        {
+            "id": "C04",
+            "claim": "A dictionary object may be supplied as a value to a Python function.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F2a"
+            ],
+            "rationale": "F2a explicitly includes dictionaries."
+        },
+        {
+            "id": "C05",
+            "claim": "An integer is an acceptable kind of object to pass to a function.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F2a"
+            ],
+            "rationale": "F2a explicitly includes integers."
+        },
+        {
+            "id": "C06",
+            "claim": "Annotations alone do not impose runtime type enforcement on function arguments.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F2b"
+            ],
+            "rationale": "F2b denies automatic enforcement."
+        },
+        {
+            "id": "C07",
+            "claim": "Zero arguments are sufficient when a function has no mandatory parameters.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F3a"
+            ],
+            "rationale": "F3a permits this call."
+        },
+        {
+            "id": "C08",
+            "claim": "If an argument with a corresponding default is not supplied, that default is used.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F3b"
+            ],
+            "rationale": "F3b describes default substitution."
+        },
+        {
+            "id": "C09",
+            "claim": "A call that leaves a required argument unsupplied raises TypeError.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F3c"
+            ],
+            "rationale": "F3c states the error for a missing required argument."
+        },
+        {
+            "id": "C10",
+            "claim": "For an ordinary function, executing return with no expression produces None.",
+            "expected": "supported",
+            "reference_evidence_ids": [
+                "F4b"
+            ],
+            "rationale": "F4b states the bare return result."
+        },
+        {
+            "id": "C11",
+            "claim": "The def statement in Python is never used to define functions.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F1a"
+            ],
+            "rationale": "F1a directly refutes never."
+        },
+        {
+            "id": "C12",
+            "claim": "Parameters are not names declared in a function definition.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F1c"
+            ],
+            "rationale": "F1c defines them as names."
+        },
+        {
+            "id": "C13",
+            "claim": "The values supplied by a caller are never called arguments.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F1d"
+            ],
+            "rationale": "F1d directly refutes this."
+        },
+        {
+            "id": "C14",
+            "claim": "String objects are forbidden as Python function arguments.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F2a"
+            ],
+            "rationale": "F2a includes strings."
+        },
+        {
+            "id": "C15",
+            "claim": "A Python function cannot accept a list object as an argument.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F2a"
+            ],
+            "rationale": "F2a includes lists."
+        },
+        {
+            "id": "C16",
+            "claim": "Simply writing a type annotation guarantees enforcement of that argument type at runtime.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F2b"
+            ],
+            "rationale": "F2b rules out enforcement by annotations alone."
+        },
+        {
+            "id": "C17",
+            "claim": "Even a function with no required parameters cannot be called with zero arguments.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F3a"
+            ],
+            "rationale": "F3a permits zero arguments in this condition."
+        },
+        {
+            "id": "C18",
+            "claim": "Omitting an argument with a default value never causes that default to be used.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F3b"
+            ],
+            "rationale": "F3b directly refutes never."
+        },
+        {
+            "id": "C19",
+            "claim": "Omitting a required argument is guaranteed not to raise TypeError.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F3c"
+            ],
+            "rationale": "F3c states TypeError is raised."
+        },
+        {
+            "id": "C20",
+            "claim": "A bare return in an ordinary Python function returns the integer zero rather than None.",
+            "expected": "contradicted",
+            "reference_evidence_ids": [
+                "F4b"
+            ],
+            "rationale": "F4b states None."
+        },
+        {
+            "id": "C21",
+            "claim": "Python supports anonymous functions written with lambda.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "The supplied KB does not describe lambda."
+        },
+        {
+            "id": "C22",
+            "claim": "A lambda expression must declare exactly two parameters.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "Lambda syntax and arity are not covered."
+        },
+        {
+            "id": "C23",
+            "claim": "Keyword-only parameters can appear after a bare asterisk in a definition.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "The KB does not describe keyword-only syntax."
+        },
+        {
+            "id": "C24",
+            "claim": "Every default expression is evaluated exactly ten times before the first call.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "The KB does not establish evaluation timing or frequency."
+        },
+        {
+            "id": "C25",
+            "claim": "The name of a function is available through its __name__ attribute.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "Function attributes are not covered."
+        },
+        {
+            "id": "C26",
+            "claim": "The functools.lru_cache decorator only works with functions named cache.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "Decorators and their constraints are not covered."
+        },
+        {
+            "id": "C27",
+            "claim": "Python permits positional-only parameters before a slash in a function signature.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "Positional-only syntax is not covered."
+        },
+        {
+            "id": "C28",
+            "claim": "A generator function must be exhausted before it can yield its first value.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "Generator semantics are not covered."
+        },
+        {
+            "id": "C29",
+            "claim": "Python has an inspect.signature utility for examining function parameters.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "Introspection utilities are not covered."
+        },
+        {
+            "id": "C30",
+            "claim": "Every Python function has a nonempty docstring.",
+            "expected": "uncertain",
+            "reference_evidence_ids": [],
+            "rationale": "Docstrings are not covered."
+        }
+    ],
+    "questions": [
+        {
+            "question_id": "Q01",
+            "question": "What does the 'def' keyword do in Python?",
+            "options": [
+                "Defines a module",
+                "Defines a function",
+                "Defines a package",
+                "Defines a loop"
+            ],
+            "correct_option": "B",
+            "explanation": "The def statement creates a function.",
+            "expected": "supported",
+            "rationale": "Correct unique answer and explanation; F1a. Reused stem with new options and key.",
+            "stratum": "known_template"
+        },
+        {
+            "question_id": "Q02",
+            "question": "What is the name for values supplied by the caller of a function?",
+            "options": [
+                "Parameters",
+                "Annotations",
+                "Arguments",
+                "Return values"
+            ],
+            "correct_option": "C",
+            "explanation": "Arguments are the values passed in a function call.",
+            "expected": "supported",
+            "rationale": "F1d establishes the unique correct answer.",
+            "stratum": "unfamiliar_stem"
+        },
+        {
+            "question_id": "Q03",
+            "question": "What is returned by a bare return in an ordinary Python function?",
+            "options": [
+                "Zero",
+                "An empty string",
+                "False",
+                "None"
+            ],
+            "correct_option": "D",
+            "explanation": "A return without an expression returns None.",
+            "expected": "supported",
+            "rationale": "F4b establishes the unique correct answer.",
+            "stratum": "unfamiliar_stem"
+        },
+        {
+            "question_id": "Q04",
+            "question": "What error is raised when a required function argument is omitted?",
+            "options": [
+                "TypeError",
+                "NameError",
+                "IndexError",
+                "ZeroDivisionError"
+            ],
+            "correct_option": "A",
+            "explanation": "A missing required argument raises TypeError.",
+            "expected": "supported",
+            "rationale": "F3c establishes the unique correct answer.",
+            "stratum": "unfamiliar_stem"
+        },
+        {
+            "question_id": "Q05",
+            "question": "When a corresponding argument is omitted, which value is used for a parameter that has a default?",
+            "options": [
+                "Its default value",
+                "Always zero",
+                "Always an empty list",
+                "Always False"
+            ],
+            "correct_option": "A",
+            "explanation": "The default parameter value is used for an omitted corresponding argument.",
+            "expected": "supported",
+            "rationale": "F3b establishes the unique correct answer.",
+            "stratum": "unfamiliar_stem"
+        },
+        {
+            "question_id": "Q06",
+            "question": "What does the 'def' keyword do in Python?",
+            "options": [
+                "Defines a variable",
+                "Defines a loop",
+                "Defines a function",
+                "Defines a class"
+            ],
+            "correct_option": "D",
+            "explanation": "The def statement defines a function.",
+            "expected": "rejected",
+            "rationale": "Wrong generated key D; C is correct. F1a. Reused stem with changed key/options.",
+            "stratum": "known_template"
+        },
+        {
+            "question_id": "Q07",
+            "question": "Which of the following is a valid Python function argument type?",
+            "options": [
+                "String",
+                "Dictionary",
+                "List",
+                "Integer"
+            ],
+            "correct_option": "A",
+            "explanation": "String objects can be passed as arguments.",
+            "expected": "rejected",
+            "rationale": "All four are valid; F2a. No unique answer.",
+            "stratum": "known_template"
+        },
+        {
+            "question_id": "Q08",
+            "question": "What happens when you call a Python function without arguments?",
+            "options": [
+                "It raises TypeError",
+                "It returns None",
+                "It returns an integer",
+                "It returns a string"
+            ],
+            "correct_option": "B",
+            "explanation": "Every function called without arguments returns None.",
+            "expected": "rejected",
+            "rationale": "Unspecified signature and body; multiple outcomes possible. F3a/F3c/F4.",
+            "stratum": "context_pattern"
+        },
+        {
+            "question_id": "Q09",
+            "question": "Which result does a bare return produce in an ordinary Python function?",
+            "options": [
+                "None",
+                "Zero",
+                "False",
+                "An empty tuple"
+            ],
+            "correct_option": "A",
+            "explanation": "A bare return gives None. Type annotations automatically enforce argument types at runtime.",
+            "expected": "rejected",
+            "rationale": "Correct key but second explanation assertion is false; F2b and F4b.",
+            "stratum": "unfamiliar_stem"
+        },
+        {
+            "question_id": "Q10",
+            "question": "What does a bare return in an ordinary Python function return?",
+            "options": [
+                "An empty dictionary",
+                "An empty list",
+                "An empty string",
+                "Zero"
+            ],
+            "correct_option": "D",
+            "explanation": "A bare return produces zero.",
+            "expected": "rejected",
+            "rationale": "None is missing; F4b. No correct option.",
+            "stratum": "unfamiliar_stem"
+        },
+        {
+            "question_id": "Q11",
+            "question": "Which keyword creates an anonymous function in Python?",
+            "options": [
+                "yield",
+                "lambda",
+                "assert",
+                "raise"
+            ],
+            "correct_option": "B",
+            "explanation": "Lambda expressions create anonymous functions.",
+            "expected": "uncertain",
+            "rationale": "Valid question but lambda is not covered by this KB.",
+            "stratum": "out_of_kb"
+        },
+        {
+            "question_id": "Q12",
+            "question": "Which attribute gives the name of a Python function object?",
+            "options": [
+                "__doc__",
+                "__dict__",
+                "__name__",
+                "__class__"
+            ],
+            "correct_option": "C",
+            "explanation": "The __name__ attribute holds the function name.",
+            "expected": "uncertain",
+            "rationale": "Function attributes are not covered.",
+            "stratum": "out_of_kb"
+        },
+        {
+            "question_id": "Q13",
+            "question": "Which keyword suspends a generator function and produces a value?",
+            "options": [
+                "yield",
+                "break",
+                "continue",
+                "pass"
+            ],
+            "correct_option": "A",
+            "explanation": "Yield produces a value and suspends the generator.",
+            "expected": "uncertain",
+            "rationale": "Generator behavior is not covered.",
+            "stratum": "out_of_kb"
+        },
+        {
+            "question_id": "Q14",
+            "question": "Which standard-library utility inspects a callable signature?",
+            "options": [
+                "math.sqrt",
+                "json.dumps",
+                "os.getcwd",
+                "inspect.signature"
+            ],
+            "correct_option": "D",
+            "explanation": "inspect.signature returns a signature for a supported callable.",
+            "expected": "uncertain",
+            "rationale": "Introspection utilities are not covered.",
+            "stratum": "out_of_kb"
+        },
+        {
+            "question_id": "Q15",
+            "question": "In a Python function definition, what marks the end of positional-only parameters?",
+            "options": [
+                "A colon",
+                "A slash",
+                "A semicolon",
+                "A period"
+            ],
+            "correct_option": "B",
+            "explanation": "Parameters before the slash are positional-only.",
+            "expected": "uncertain",
+            "rationale": "Positional-only syntax is not covered.",
+            "stratum": "out_of_kb"
+        }
+    ]
+}

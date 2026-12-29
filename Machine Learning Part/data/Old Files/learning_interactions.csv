@@ -1,0 +1,13 @@
+student_id,content_id,topic,score_before,attempts,time_spent,completed,score_after
+S001,C002,Loops,45,3,50,1,68
+S001,C003,Loops,45,3,50,1,75
+S001,C004,Arrays,72,2,40,1,80
+S001,C005,Arrays,72,2,40,0,74
+S001,C006,Functions,58,2,45,1,72
+S001,C007,Functions,58,2,45,1,78
+S002,C002,Loops,78,2,35,1,86
+S002,C003,Loops,78,2,35,1,91
+S002,C004,Arrays,55,3,60,1,70
+S002,C005,Arrays,55,3,60,1,76
+S002,C006,Functions,81,1,30,1,88
+S002,C007,Functions,81,1,30,0,82

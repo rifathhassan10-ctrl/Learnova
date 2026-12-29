@@ -1,0 +1,61 @@
+content_id,title,topic,subtopic,difficulty,format,duration_minutes
+C001,Variables Explained,Python Basics,Variables,1,Video,10
+C002,Variables Practice,Python Basics,Variables,2,Practice,19
+C003,Data Types Explained,Python Basics,Data Types,1,Video,12
+C004,Data Types Practice,Python Basics,Data Types,4,Practice,15
+C005,Operators Explained,Python Basics,Operators,1,Video,16
+C006,Operators Practice,Python Basics,Operators,1,Practice,35
+C007,For Loops Explained,Loops,For Loops,4,Video,17
+C008,For Loops Practice,Loops,For Loops,3,Practice,20
+C009,While Loops Explained,Loops,While Loops,4,Video,20
+C010,While Loops Practice,Loops,While Loops,2,Practice,25
+C011,Nested Loops Explained,Loops,Nested Loops,1,Video,12
+C012,Nested Loops Practice,Loops,Nested Loops,1,Practice,26
+C013,Array Fundamentals Explained,Arrays,Array Fundamentals,3,Video,11
+C014,Array Fundamentals Practice,Arrays,Array Fundamentals,1,Practice,17
+C015,Searching Explained,Arrays,Searching,3,Video,21
+C016,Searching Practice,Arrays,Searching,2,Practice,16
+C017,Sorting Explained,Arrays,Sorting,2,Video,19
+C018,Sorting Practice,Arrays,Sorting,2,Practice,27
+C019,Function Basics Explained,Functions,Function Basics,3,Video,24
+C020,Function Basics Practice,Functions,Function Basics,3,Practice,26
+C021,Parameters Explained,Functions,Parameters,3,Video,16
+C022,Parameters Practice,Functions,Parameters,1,Practice,32
+C023,Return Values Explained,Functions,Return Values,2,Video,15
+C024,Return Values Practice,Functions,Return Values,4,Practice,35
+C025,String Operations Explained,Strings,String Operations,2,Video,20
+C026,String Operations Practice,Strings,String Operations,2,Practice,25
+C027,String Methods Explained,Strings,String Methods,4,Video,18
+C028,String Methods Practice,Strings,String Methods,2,Practice,21
+C029,Pattern Handling Explained,Strings,Pattern Handling,4,Video,22
+C030,Pattern Handling Practice,Strings,Pattern Handling,4,Practice,23
+C031,Classes Explained,OOP,Classes,2,Video,17
+C032,Classes Practice,OOP,Classes,3,Practice,33
+C033,Objects Explained,OOP,Objects,4,Video,21
+C034,Objects Practice,OOP,Objects,2,Practice,17
+C035,Inheritance Explained,OOP,Inheritance,1,Video,13
+C036,Inheritance Practice,OOP,Inheritance,2,Practice,34
+C037,Stack Explained,Data Structures,Stack,1,Video,22
+C038,Stack Practice,Data Structures,Stack,4,Practice,32
+C039,Queue Explained,Data Structures,Queue,1,Video,13
+C040,Queue Practice,Data Structures,Queue,3,Practice,18
+C041,Hashing Explained,Data Structures,Hashing,3,Video,23
+C042,Hashing Practice,Data Structures,Hashing,4,Practice,23
+C043,Binary Search Explained,Algorithms,Binary Search,2,Video,13
+C044,Binary Search Practice,Algorithms,Binary Search,3,Practice,19
+C045,Two Pointers Explained,Algorithms,Two Pointers,3,Video,15
+C046,Two Pointers Practice,Algorithms,Two Pointers,1,Practice,30
+C047,Sliding Window Explained,Algorithms,Sliding Window,1,Video,13
+C048,Sliding Window Practice,Algorithms,Sliding Window,3,Practice,16
+C049,SELECT Explained,SQL,SELECT,2,Video,12
+C050,SELECT Practice,SQL,SELECT,4,Practice,32
+C051,Filtering Explained,SQL,Filtering,2,Video,14
+C052,Filtering Practice,SQL,Filtering,2,Practice,31
+C053,Joins Explained,SQL,Joins,4,Video,16
+C054,Joins Practice,SQL,Joins,2,Practice,27
+C055,Pandas Explained,Data Science,Pandas,3,Video,24
+C056,Pandas Practice,Data Science,Pandas,4,Practice,22
+C057,Data Cleaning Explained,Data Science,Data Cleaning,2,Video,12
+C058,Data Cleaning Practice,Data Science,Data Cleaning,1,Practice,33
+C059,Visualization Explained,Data Science,Visualization,2,Video,10
+C060,Visualization Practice,Data Science,Visualization,1,Practice,17

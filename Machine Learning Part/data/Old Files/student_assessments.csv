@@ -1,0 +1,9 @@
+student_id,topic,score,attempts,time_spent
+S001,Python Basics,85,2,35
+S001,Loops,45,3,50
+S001,Arrays,72,2,40
+S001,Functions,58,2,45
+S002,Python Basics,92,1,25
+S002,Loops,78,2,35
+S002,Arrays,55,3,60
+S002,Functions,81,1,30
